@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unlock Your Future | Modern University</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide Icons for high-quality SVG icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Custom Font Configuration (Inter is default in modern Tailwind) */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d111d; /* Deep dark background */
+        }
+        
+        /* Custom class for the 3D-style gold accent */
+        .text-gold-accent {
+            background: linear-gradient(90deg, #FFD700 0%, #FFA500 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+        }
+
+        /* Hero Gradient Background */
+        .hero-gradient-bg {
+            background: linear-gradient(180deg, #0A1931 0%, #173B6B 100%);
+        }
+
+        /* Futuristic Card Styling */
+        .futuristic-card {
+            background-color: #121A2A;
+            border: 1px solid rgba(40, 50, 80, 0.5);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .futuristic-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(23, 59, 107, 0.5);
+        }
+
+        /* 3D Illustration Placeholder Style */
+        .illustration-placeholder {
+            /* Simulating a glowing, futuristic object */
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.7), 0 0 20px rgba(0, 191, 255, 0.5);
+            animation: pulse 2s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.9; }
+            100% { transform: scale(1.05); opacity: 1; }
+        }
+
+        /* Transition for smoother mobile menu reveal */
+        #mobile-menu {
+            transition: all 0.3s ease-in-out;
+            max-height: 0;
+            overflow: hidden;
+        }
+        #mobile-menu.open {
+            max-height: 300px; /* Adjust based on content height, large enough to reveal */
+        }
+
+    </style>
+</head>
+<body class="text-white antialiased">
+
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-50 bg-[#0d111d]/90 backdrop-blur-md border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo/Branding -->
+                <a href="#" class="flex-shrink-0 flex items-center">
+                    <span class="text-3xl font-extrabold text-gold-accent">UNI</span>
+                    <span class="text-3xl font-extrabold text-white">VERSE</span>
+                </a>
+                <!-- Desktop Nav Links -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#programs" class="text-gray-300 hover:text-gold-accent transition duration-200">Programs</a>
+                    <a href="#faculty" class="text-gray-300 hover:text-gold-accent transition duration-200">Faculty</a>
+                    <a href="#research" class="text-gray-300 hover:text-gold-accent transition duration-200">Research</a>
+                    <a href="#life" class="text-gray-300 hover:text-gold-accent transition duration-200">Campus Life</a>
+                </div>
+                <!-- CTA Button -->
+                <div class="hidden md:block">
+                    <a href="#apply" class="px-4 py-2 text-sm font-semibold rounded-full bg-gold-accent shadow-lg hover:shadow-xl transition duration-300">
+                        Apply Now
+                    </a>
+                </div>
+                <!-- Mobile Menu Button -->
+                <button id="menu-button" onclick="toggleMenu()" class="md:hidden text-gray-400 hover:text-white transition duration-200 p-2 rounded-md">
+                    <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu (Initially hidden using max-height: 0 via CSS) -->
+        <div id="mobile-menu" class="md:hidden border-t border-gray-800">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#programs" onclick="toggleMenu()" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-[#173B6B] hover:text-white transition duration-200">Programs</a>
+                <a href="#faculty" onclick="toggleMenu()" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-[#173B6B] hover:text-white transition duration-200">Faculty</a>
+                <a href="#research" onclick="toggleMenu()" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-[#173B6B] hover:text-white transition duration-200">Research</a>
+                <a href="#life" onclick="toggleMenu()" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-[#173B6B] hover:text-white transition duration-200">Campus Life</a>
+                <!-- Mobile CTA -->
+                <a href="#apply" onclick="toggleMenu()" class="block w-full text-center mt-2 px-3 py-2 rounded-md text-base font-semibold bg-gold-accent text-gray-900 transition duration-300">
+                    Apply Now
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. Hero Section -->
+    <header class="hero-gradient-bg pt-20 pb-32 sm:pt-32 sm:pb-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-12 gap-8 items-center">
+                <!-- Text Content -->
+                <div class="md:col-span-7 text-center md:text-left">
+                    <h1 class="text-5xl sm:text-7xl font-extrabold leading-tight tracking-tighter mb-4">
+                        <span class="text-gold-accent block">Unlock Your Future.</span>
+                        <span class="text-white block">Learn Without Limits.</span>
+                    </h1>
+                    <p class="text-xl text-gray-300 mb-10 max-w-lg mx-auto md:mx-0">
+                        World-class education powered by innovation and collaboration.
+                    </p>
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 justify-center md:justify-start">
+                        <a href="#apply" class="px-8 py-3 rounded-full text-lg font-bold bg-[#00bfff] text-gray-900 shadow-xl hover:bg-[#009acd] transition duration-300 transform hover:scale-[1.03]">
+                            Start Your Journey
+                        </a>
+                        <a href="#programs" class="px-8 py-3 rounded-full text-lg font-bold border-2 border-white text-white hover:bg-white hover:text-[#0A1931] transition duration-300">
+                            Register
+                        </a>
+                    </div>
+                </div>
+                <!-- 3D Illustration Placeholder -->
+                <div class="md:col-span-5 flex justify-center md:justify-end">
+                    <!-- Placeholder for 3D Graduation Cap & Glowing Globe -->
+                    <div class="relative w-full max-w-xs sm:max-w-sm illustration-placeholder">
+                        <i data-lucide="graduation-cap" class="text-gold-accent w-32 h-32 sm:w-48 sm:h-48 mx-auto rotate-12"></i>
+                        <i data-lucide="globe" class="text-[#00bfff] absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-1/4 w-48 h-48 sm:w-64 sm:h-64 opacity-50 -z-10"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. Programs Section -->
+        <section id="programs" class="py-20 sm:py-28 bg-[#0d111d]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-4xl sm:text-5xl font-extrabold mb-4">Explore Our Programs</h2>
+                <p class="text-xl text-gray-400 mb-16">Choose from diverse study programs designed for the future.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Program Card Data -->
+                    <div class="futuristic-card p-6 rounded-xl shadow-lg">
+                        <i data-lucide="cog" class="w-10 h-10 text-[#00bfff] mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-2 text-white">Engineering</h3>
+                        <p class="text-gray-400 mb-4">Build the next generation of infrastructure and technology with hands-on learning.</p>
+                        <a href="#" class="text-gold-accent font-semibold hover:underline flex items-center justify-center sm:justify-start">
+                            Learn More <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                        </a>
+                    </div>
+
+                    <div class="futuristic-card p-6 rounded-xl shadow-lg">
+                        <i data-lucide="briefcase" class="w-10 h-10 text-gold-accent mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-2 text-white">Business Administration</h3>
+                        <p class="text-gray-400 mb-4">Master strategic leadership and global market dynamics in a practical environment.</p>
+                        <a href="#" class="text-gold-accent font-semibold hover:underline flex items-center justify-center sm:justify-start">
+                            Learn More <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                        </a>
+                    </div>
+
+                    <div class="futuristic-card p-6 rounded-xl shadow-lg">
+                        <i data-lucide="laptop-2" class="w-10 h-10 text-[#FFD700] mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-2 text-white">Computer Science</h3>
+                        <p class="text-gray-400 mb-4">Dive deep into AI, machine learning, and advanced software development principles.</p>
+                        <a href="#" class="text-gold-accent font-semibold hover:underline flex items-center justify-center sm:justify-start">
+                            Learn More <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                        </a>
+                    </div>
+
+                    <div class="futuristic-card p-6 rounded-xl shadow-lg">
+                        <i data-lucide="heart-pulse" class="w-10 h-10 text-[#DC143C] mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-2 text-white">Health & Medicine</h3>
+                        <p class="text-gray-400 mb-4">Cutting-edge research and clinical training to shape the future of global health care.</p>
+                        <a href="#" class="text-gold-accent font-semibold hover:underline flex items-center justify-center sm:justify-start">
+                            Learn More <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                        </a>
+                    </div>
+
+                    <div class="futuristic-card p-6 rounded-xl shadow-lg">
+                        <i data-lucide="palette" class="w-10 h-10 text-[#8A2BE2] mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-2 text-white">Creative Arts & Design</h3>
+                        <p class="text-gray-400 mb-4">Inspire and create across digital and traditional media, defining cultural narratives.</p>
+                        <a href="#" class="text-gold-accent font-semibold hover:underline flex items-center justify-center sm:justify-start">
+                            Learn More <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                        </a>
+                    </div>
+
+                    <div class="futuristic-card p-6 rounded-xl shadow-lg">
+                        <i data-lucide="leaf" class="w-10 h-10 text-[#32CD32] mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-2 text-white">Environmental Science</h3>
+                        <p class="text-gray-400 mb-4">Develop sustainable solutions for ecological challenges and climate change resilience.</p>
+                        <a href="#" class="text-gold-accent font-semibold hover:underline flex items-center justify-center sm:justify-start">
+                            Learn More <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Faculty Section -->
+        <section id="faculty" class="py-20 sm:py-28 bg-[#121A2A]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-4xl sm:text-5xl font-extrabold mb-4">Meet Our Faculty</h2>
+                <p class="text-xl text-gray-400 mb-16">Learn from world-class professors, researchers, and industry experts.</p>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Faculty Card 1 -->
+                    <div class="bg-[#0d111d] p-6 rounded-xl shadow-xl hover:shadow-2xl transition duration-300">
+                        <img src="https://placehold.co/150x150/0A1931/FFD700?text=Dr+A" alt="Dr. Evelyn Reed" class="rounded-full w-32 h-32 mx-auto mb-4 border-4 border-[#00bfff]">
+                        <h3 class="text-xl font-bold text-white">Dr. Evelyn Reed</h3>
+                        <p class="text-gold-accent font-semibold mb-2">Lead Researcher, AI & Robotics</p>
+                        <p class="text-gray-400 text-sm">PhD, MIT. Specializing in neural networks and ethical AI.</p>
+                    </div>
+
+                    <!-- Faculty Card 2 -->
+                    <div class="bg-[#0d111d] p-6 rounded-xl shadow-xl hover:shadow-2xl transition duration-300">
+                        <img src="https://placehold.co/150x150/0A1931/FFD700?text=Prof+B" alt="Prof. Kenji Tanaka" class="rounded-full w-32 h-32 mx-auto mb-4 border-4 border-[#00bfff]">
+                        <h3 class="text-xl font-bold text-white">Prof. Kenji Tanaka</h3>
+                        <p class="text-gold-accent font-semibold mb-2">Director, Global Finance</p>
+                        <p class="text-gray-400 text-sm">MBA, Harvard. Focuses on disruptive FinTech models.</p>
+                    </div>
+
+                    <!-- Faculty Card 3 -->
+                    <div class="bg-[#0d111d] p-6 rounded-xl shadow-xl hover:shadow-2xl transition duration-300">
+                        <img src="https://placehold.co/150x150/0A1931/FFD700?text=Dr+C" alt="Dr. Sofia Castro" class="rounded-full w-32 h-32 mx-auto mb-4 border-4 border-[#00bfff]">
+                        <h3 class="text-xl font-bold text-white">Dr. Sofia Castro</h3>
+                        <p class="text-gold-accent font-semibold mb-2">Astro-Physics Specialist</p>
+                        <p class="text-gray-400 text-sm">Caltech Post-doc. Research in dark matter and cosmology.</p>
+                    </div>
+
+                    <!-- Faculty Card 4 -->
+                    <div class="bg-[#0d111d] p-6 rounded-xl shadow-xl hover:shadow-2xl transition duration-300">
+                        <img src="https://placehold.co/150x150/0A1931/FFD700?text=Prof+D" alt="Prof. Marcus Bell" class="rounded-full w-32 h-32 mx-auto mb-4 border-4 border-[#00bfff]">
+                        <h3 class="text-xl font-bold text-white">Prof. Marcus Bell</h3>
+                        <p class="text-gold-accent font-semibold mb-2">Head, Sustainable Design</p>
+                        <p class="text-gray-400 text-sm">Architectural expert focusing on green urban development.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Student Life Section -->
+        <section id="life" class="py-20 sm:py-28 bg-[#0d111d]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl sm:text-5xl font-extrabold text-center mb-4">Life at Campus</h2>
+                <p class="text-xl text-gray-400 text-center mb-16">More than just academics—it's about growth, community, and discovery.</p>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <!-- Left Side: Image Placeholder -->
+                    <div class="rounded-xl overflow-hidden shadow-2xl">
+                        <img src="https://placehold.co/800x600/173B6B/FFFFFF?text=Modern+Campus+Life" alt="Modern university campus building and students" class="w-full h-auto object-cover transform hover:scale-[1.05] transition duration-500">
+                    </div>
+
+                    <!-- Right Side: Text List -->
+                    <div>
+                        <ul class="space-y-8">
+                            <li class="flex items-start space-x-4">
+                                <i data-lucide="users" class="w-8 h-8 text-[#00bfff] flex-shrink-0 mt-1"></i>
+                                <div>
+                                    <h3 class="text-2xl font-bold text-white">Dynamic Clubs & Societies</h3>
+                                    <p class="text-gray-400">Join over 100 student organizations, from e-sports and robotics to debate and film-making.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start space-x-4">
+                                <i data-lucide="medal" class="w-8 h-8 text-gold-accent flex-shrink-0 mt-1"></i>
+                                <div>
+                                    <h3 class="text-2xl font-bold text-white">Elite Sports & Wellness</h3>
+                                    <p class="text-gray-400">State-of-the-art fitness centers and competitive teams for every level of athlete.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start space-x-4">
+                                <i data-lucide="party-popper" class="w-8 h-8 text-[#FFD700] flex-shrink-0 mt-1"></i>
+                                <div>
+                                    <h3 class="text-2xl font-bold text-white">Cultural Events & Festivals</h3>
+                                    <p class="text-gray-400">A vibrant calendar of events celebrating diversity and creativity throughout the year.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start space-x-4">
+                                <i data-lucide="handshake" class="w-8 h-8 text-[#32CD32] flex-shrink-0 mt-1"></i>
+                                <div>
+                                    <h3 class="text-2xl font-bold text-white">Community Engagement</h3>
+                                    <p class="text-gray-400">Opportunities to volunteer, mentor, and make a tangible impact in the local and global community.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Research Section -->
+        <section id="research" class="py-20 sm:py-28 bg-[#121A2A] relative overflow-hidden">
+            <!-- Futuristic background detail -->
+            <div class="absolute inset-0 opacity-10 bg-cover bg-center" style="background-image: url('https://placehold.co/1200x800/0A1931/00bfff?text=Futuristic+Lab+Design');"></div>
+            <div class="absolute inset-0 bg-[#121A2A]/80"></div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+                <h2 class="text-4xl sm:text-5xl font-extrabold mb-4">Pioneering Research & Innovation</h2>
+                <p class="text-xl text-gray-400 mb-16">Driving solutions for global challenges through cutting-edge discovery.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Stat Block 1 -->
+                    <div class="futuristic-card p-8 rounded-xl border-4 border-[#00bfff]/30">
+                        <div class="text-6xl font-extrabold text-gold-accent mb-2 illustration-placeholder">120+</div>
+                        <p class="text-xl text-white font-semibold">Peer-Reviewed Publications</p>
+                        <p class="text-gray-400 text-sm">Leading the conversation in global academic circles.</p>
+                    </div>
+
+                    <!-- Stat Block 2 -->
+                    <div class="futuristic-card p-8 rounded-xl border-4 border-gold-accent/30">
+                        <div class="text-6xl font-extrabold text-[#00bfff] mb-2 illustration-placeholder">50+</div>
+                        <p class="text-xl text-white font-semibold">Advanced Research Labs</p>
+                        <p class="text-gray-400 text-sm">Dedicated facilities for interdisciplinary exploration.</p>
+                    </div>
+
+                    <!-- Stat Block 3 -->
+                    <div class="futuristic-card p-8 rounded-xl border-4 border-[#00bfff]/30">
+                        <div class="text-6xl font-extrabold text-gold-accent mb-2 illustration-placeholder">30+</div>
+                        <p class="text-xl text-white font-semibold">International Patents</p>
+                        <p class="text-gray-400 text-sm">Converting research into commercial and social impact.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Apply Now Section (Final CTA) -->
+        <section id="apply" class="py-24 sm:py-36 hero-gradient-bg relative overflow-hidden">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+                <h2 class="text-5xl sm:text-6xl font-extrabold mb-4 text-white tracking-tight">
+                    Ready to Begin Your Journey?
+                </h2>
+                <p class="text-xl text-gray-300 mb-10">
+                    Apply today and take the first step toward your future with world-class education.
+                </p>
+                
+               <a href="#" class="inline-block px-12 py-4 text-xl font-bold rounded-full text-gray-900 bg-[#00bfff] shadow-2xl shadow-gold-accent/50 hover:bg-[#FFA500] transition duration-500 transform hover:scale-[1.05]">
+                    Apply Now
+                </a>
+            </div>
+
+            <!-- 3D Diploma Scroll Illustration Placeholder -->
+            <div class="absolute bottom-0 left-0 right-0 h-1/2 flex justify-center items-end opacity-20 z-0 pointer-events-none">
+                <i data-lucide="scroll-text" class="w-48 h-48 text-[#00bfff] illustration-placeholder"></i>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#0d111d] py-10 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-500 text-sm">
+            <p>&copy; 2024 UniverSE University. All rights reserved. | <a href="#" class="hover:text-gold-accent">Privacy Policy</a> | <a href="#" class="hover:text-gold-accent">Contact</a></p>
+        </div>
+    </footer>
+
+    <!-- Initialize Lucide Icons -->
+    <script>
+        // Fungsi untuk menginisialisasi ikon Lucide
+        lucide.createIcons();
+
+        // Fungsi JavaScript untuk Mengaktifkan Menu Mobile
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            
+            // Toggle kelas 'open' untuk menampilkan/menyembunyikan menu
+            menu.classList.toggle('open');
+
+            // Ganti ikon dari 'menu' (garis tiga) menjadi 'x' (close)
+            if (menu.classList.contains('open')) {
+                icon.setAttribute('data-lucide', 'x');
+            } else {
+                icon.setAttribute('data-lucide', 'menu');
+            }
+            // Re-render ikon setelah atribut data-lucide diubah
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
